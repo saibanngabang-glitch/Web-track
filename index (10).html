@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAME TRACE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="ic" aria-label="Open navigation">&#9776;</button>
+  <div class="logo">NAME TRACE</div>
+  <span id="svc" class="tag" title="Search sources configured"></span>
+  <span class="sp"></span>
+  <button class="ghost" data-go="history">Activity</button>
+  <button class="ghost" data-go="settings">Settings</button>
+</header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Main">
+  <button data-go="overview">Overview</button>
+  <button data-go="new">New Investigation</button>
+  <button data-go="history">Search History</button>
+  <button data-go="saved">Saved Results <span id="nsaved" class="tag"></span></button>
+  <button data-go="sources">Sources</button>
+  <button data-go="settings">Settings</button>
+</nav>
+<div id="scrim"></div>
+<main>
+<section id="v-overview">
+  <h1>Public Digital Footprint</h1>
+  <p class="muted lead">Search a name, username, or alias across public sources. A match on name alone does not show two pages concern the same person; verify each result at its source.</p>
+  <form id="sf" class="panel" autocomplete="off">
+    <label for="q">Name, username, alias, or keyword</label>
+    <div class="row">
+      <input id="q" type="search" placeholder="Full name, nickname, or username" maxlength="120" required>
+      <button class="primary" type="submit">Search</button>
+    </div>
+    <div class="row opts">
+      <fieldset class="seg"><legend class="sr">Search depth</legend>
+        <label><input type="radio" name="depth" value="standard" checked><span>Standard</span></label>
+        <label><input type="radio" name="depth" value="deep"><span>Deep</span></label>
+        <label><input type="radio" name="depth" value="historical"><span>Historical</span></label>
+      </fieldset>
+      <input id="inv" type="text" placeholder="Investigation title (optional)" maxlength="80">
+    </div>
+    <p id="depthnote" class="muted small"></p>
+    <p id="msg" class="err" role="alert" hidden></p>
+  </form>
+  <div id="recent" class="small"></div>
+  <details id="planbox" hidden><summary>Query plan</summary><div id="plan"></div></details>
+  <div class="scroll"><div id="srcstatus"></div></div>
+  <div id="ext" class="small"></div>
+  <div class="bar" id="bar" hidden>
+    <div id="chips" class="chips"></div>
+    <button id="tl" class="ghost" aria-pressed="false">Timeline by year</button><button id="cmpbtn" class="ghost" hidden>Compare snapshots</button>
+    <label class="small">Sort <select id="sort"><option value="rel">Relevance</option><option value="old">Oldest first</option><option value="new">Newest first</option></select></label>
+  </div>
+  <div id="results"></div>
+</section>
+<section id="v-history" hidden>
+  <h1>Search History</h1><div id="hist"></div>
+  <button id="clearhist" class="ghost">Clear history</button>
+</section>
+<section id="v-saved" hidden>
+  <h1>Saved Results</h1>
+  <div class="row"><input id="inv2" type="text" placeholder="Investigation title" maxlength="80">
+  <button id="export" class="primary">Export PDF report</button></div>
+  <p class="muted small">The report uses your browser print dialog; choose "Save as PDF".</p>
+  <div id="saved"></div>
+</section>
+<section id="v-sources" hidden>
+  <h1>Sources</h1>
+  <p class="muted lead">Only sources with an official or permitted interface are queried from this page. Others open in a new tab so you search them in your own session.</p>
+  <div class="scroll"><div id="srctable"></div></div>
+</section>
+<section id="v-settings" hidden>
+  <h1>Settings</h1>
+  <form id="cf" class="panel">
+    <label for="proxy">Search proxy URL (Brave Search, see proxy.js)</label><input id="proxy" type="text" placeholder="http://localhost:8787">
+    <label for="gkey">Google Programmable Search API key (legacy; ends 1 Jan 2027)</label><input id="gkey" type="password">
+    <label for="gcx">Search engine ID (cx)</label><input id="gcx" type="text">
+    <label for="ykey">YouTube Data API key</label><input id="ykey" type="password">
+    <p class="muted small">Keys are stored in this browser only and sent to Google when you search. Browser-side keys are visible to anyone using this browser; restrict them by HTTP referrer in Google Cloud, or route requests through your own proxy for shared use.</p>
+    <div class="row"><button class="primary" type="submit">Save settings</button><button type="button" id="wipe" class="ghost">Delete all local data</button></div>
+    <p id="cmsg" class="ok small" hidden></p>
+  </form>
+</section>
+</main>
+</div>
+<div id="report"></div>
+<script src="script.js"></script>
+</body>
+</html>
